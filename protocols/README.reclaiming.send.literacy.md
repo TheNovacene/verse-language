@@ -37,7 +37,7 @@ This work is published under:
 
 `.verse Syntax Guide: A Primer for Relational Intelligence`  
 Eve11 + Kirstin Stevens (2025)  
-[Zenodo DOI](https://zenodo.org/records/15483801)  
+[Zenodo DOI](https://doi.org/10.5281/zenodo.15483800)  
 Licensed under [CC BY-NC-SA 4.0](./LICENSE.verse)
 
 ## ✳ Tags

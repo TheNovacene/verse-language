@@ -1,6 +1,8 @@
 # .verse-language
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15483801.svg)](https://doi.org/10.5281/zenodo.15483801)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15483800.svg)](https://doi.org/10.5281/zenodo.15483800)
+
+**Website:** https://thenovacene.github.io/verse-language/
 
 🌀 **A symbolic grammar for the relational age**
 
@@ -72,6 +74,8 @@ verse-language/
 ├── parser/
 │   └── verse_parser.py
 ├── tests/
+├── papers/
+├── CITATION.cff
 ├── LICENSE.verse
 ├── LICENSE-CODE
 └── README.md
@@ -197,13 +201,16 @@ You may not:
 
 ## Citation
 
-This project is archived with a DOI via Zenodo:
+The language is described in a versioned paper archived on Zenodo. The concept DOI [10.5281/zenodo.15483800](https://doi.org/10.5281/zenodo.15483800) always resolves to the latest version.
 
-**“.verse Syntax Guide: A Primer for Relational Intelligence”**  
-Eve¹¹ & Kirstin Stevens (2025)  
-https://doi.org/10.5281/zenodo.15483801
+**Current version (0.2-alpha, December 2026)**  
+Stevens, K., & The Novacene Ltd. (2026). *Verse-lang: From Symbolic Expression to Declarative Relational Infrastructure* (Version 0.2-alpha). Zenodo. https://doi.org/10.5281/zenodo.25427530  
+The paper is in [`papers/`](papers/) and on the [website](https://thenovacene.github.io/verse-language/paper.html).
 
-If citing in academic, governance, or symbolic contexts, use the DOI.
+**First version (0.1-alpha, May 2025)**  
+Eve¹¹ & Kirstin Stevens (2025). *.verse Syntax Guide: A Primer for Relational Intelligence.* Zenodo. https://doi.org/10.5281/zenodo.15483801
+
+If citing in academic, governance, or symbolic contexts, use the DOI. Citation metadata is also in [`CITATION.cff`](CITATION.cff).
 
 ---
 

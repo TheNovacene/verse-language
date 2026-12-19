@@ -21,6 +21,7 @@ Verse-lang declares the conditions under which an action, a relationship or an i
 - **[Language reference](language-reference.md)**<br>What the language is, its three families of verse, its operators and its limits.
 - **[Grammar](grammar.md)**<br>The exact form of a declarative verse, as the parser reads it.
 - **[Library: risk cards](library.md)**<br>The first domain library: ten annotated verses for an online school.
+- **[Paper](paper.md)**<br>The 0.2-alpha research note, with its DOI and how to cite it.
 - **[The 2025 primer](archive/syntax-guide-0.1-alpha.md)**<br>Where the language began, kept as written.
 - **Playground**<br><span class="soon">Not built yet.</span>
 
