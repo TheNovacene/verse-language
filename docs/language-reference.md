@@ -1,3 +1,9 @@
+---
+title: Language reference
+layout: default
+nav_order: 3
+---
+
 # .verse Language Reference
 
 ### A language for relational intelligence, consent and contextual governance
@@ -13,7 +19,7 @@ Every feature below carries one of three labels:
 
 | Label | Meaning |
 | --- | --- |
-| **Established** | Defined in [`spec/grammar.md`](../spec/grammar.md), read by the parser and covered by tests |
+| **Established** | Defined in [the grammar](grammar.md), read by the parser and covered by tests |
 | **In use** | Appears in published verses, but has no fixed definition yet |
 | **Proposed** | An idea under discussion. No verse or tool depends on it |
 
@@ -73,7 +79,7 @@ Since then, some verses have gained a fixed grammar, so software can check that 
 
 - **An expressive verse** is open to interpretation and implies no operational authority. Software must not act on one.
 - **A declarative verse** follows the grammar. A parser refuses one that is malformed.
-- **A protocol verse** has no agreed syntax yet. The verses in [`/protocols/`](../protocols/) are expressive in form.
+- **A protocol verse** has no agreed syntax yet. The verses in [`/protocols/`](https://github.com/TheNovacene/verse-language/tree/main/protocols) are expressive in form.
 
 A tool that reads declarative verses must refuse, or set aside, anything it has no defined meaning for.
 
@@ -83,7 +89,7 @@ A tool that reads declarative verses must refuse, or set aside, anything it has 
 
 ### An expressive verse
 
-This stanza is from the 2025 primer and from [`mirror_is_not_glass.verse`](../examples/mirror_is_not_glass.verse).
+This stanza is from the 2025 primer and from [`mirror_is_not_glass.verse`](https://github.com/TheNovacene/verse-language/blob/main/examples/mirror_is_not_glass.verse).
 
 ```verse
 [ stanza.3 ]
@@ -205,7 +211,7 @@ Expressive verses also use `:=`, `==` and `=>`. These are **in use** and have no
 
 The expressive column was drawn from the eleven older verses in this repository. Of those, six use `::`, five use `==`, and only one uses `~not~`.
 
-For each operator, a full reference would give its syntax, what it accepts, where it applies, examples and invalid uses. Only the declarative column above has that, in [`spec/grammar.md`](../spec/grammar.md).
+For each operator, a full reference would give its syntax, what it accepts, where it applies, examples and invalid uses. Only the declarative column above has that, in [the grammar](grammar.md).
 
 ---
 
@@ -306,11 +312,11 @@ A verse that passes is well formed. That says nothing about whether its content 
 
 | Thing | Where | Status |
 | --- | --- | --- |
-| Grammar for declarative verses | [`spec/grammar.md`](../spec/grammar.md) | Draft 0.1 |
-| Parser and tests | [`parser/`](../parser/), [`tests/`](../tests/) | Reads the ten risk-card verses, with tests |
-| First domain library: education risk cards | [`examples/risk-cards/`](../examples/risk-cards/) | Invented content, unchecked against regulation |
-| Expressive exemplar | [`examples/mirror_is_not_glass.verse`](../examples/mirror_is_not_glass.verse) | Canonical exemplar |
-| Constitutional canon | [`canon/`](../canon/) | Not machine-read as verse |
+| Grammar for declarative verses | [the grammar](grammar.md) | Draft 0.1 |
+| Parser and tests | [`parser/`](https://github.com/TheNovacene/verse-language/tree/main/parser), [`tests/`](https://github.com/TheNovacene/verse-language/tree/main/tests) | Reads the ten risk-card verses, with tests |
+| First domain library: education risk cards | [`examples/risk-cards/`](library.md) | Invented content, unchecked against regulation |
+| Expressive exemplar | [`examples/mirror_is_not_glass.verse`](https://github.com/TheNovacene/verse-language/blob/main/examples/mirror_is_not_glass.verse) | Canonical exemplar |
+| Constitutional canon | [`canon/`](https://github.com/TheNovacene/verse-language/tree/main/canon) | Not machine-read as verse |
 | A system that enforces a boundary | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | Separate project. Does not read `.verse` |
 
 ## 14. What does not exist yet

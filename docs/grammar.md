@@ -1,6 +1,12 @@
+---
+title: Grammar
+layout: default
+nav_order: 4
+---
+
 # Grammar of the applied dialect
 
-**Status: draft 0.1.** This describes the `.verse` files in [`examples/risk-cards/`](../examples/risk-cards/) and nothing else. It was written from those ten verses, and [`parser/verse_parser.py`](../parser/verse_parser.py) reads all ten against it.
+**Status: draft 0.1.** This describes the `.verse` files in [`examples/risk-cards/`](https://github.com/TheNovacene/verse-language/tree/main/examples/risk-cards) and nothing else. It was written from those ten verses, and [`parser/verse_parser.py`](https://github.com/TheNovacene/verse-language/blob/main/parser/verse_parser.py) reads all ten against it.
 
 ## What this covers
 
@@ -196,8 +202,8 @@ python3 parser/verse_parser.py examples/risk-cards
 python3 -m unittest discover tests -v
 ```
 
-The tests check three things: the ten verses parse with no problems, the parsed cards say the same as the card data in [`tests/expected/risk_cards.json`](../tests/expected/risk_cards.json), and malformed verses are refused with a message that names the line.
+The tests check three things: the ten verses parse with no problems, the parsed cards say the same as the card data in [`tests/expected/risk_cards.json`](https://github.com/TheNovacene/verse-language/blob/main/tests/expected/risk_cards.json), and malformed verses are refused with a message that names the line.
 
 ## Licence
 
-This grammar and the verses are content, under the repository's CC BY-NC-SA 4.0 licence ([`LICENSE.verse`](../LICENSE.verse)). The parser and tests are code, under AGPL-3.0-only ([`LICENSE-CODE`](../LICENSE-CODE)).
+This grammar and the verses are content, under the repository's CC BY-NC-SA 4.0 licence ([`LICENSE.verse`](https://github.com/TheNovacene/verse-language/blob/main/LICENSE.verse)). The parser and tests are code, under AGPL-3.0-only ([`LICENSE-CODE`](https://github.com/TheNovacene/verse-language/blob/main/LICENSE-CODE)).

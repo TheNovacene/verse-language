@@ -7,7 +7,7 @@
 This module reads and checks. It does not execute anything: a verse declares
 what must hold, and a person or a separate tool decides what to do about it.
 
-It understands the applied dialect described in spec/grammar.md, which was
+It understands the applied dialect described in docs/grammar.md, which was
 written from the verses in examples/risk-cards/. It does not try to read the
 canon verses, which are not meant to be machine-read.
 

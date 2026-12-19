@@ -1,0 +1,37 @@
+# The verse-lang documentation site, built by GitHub Pages from this folder.
+title: .verse
+description: A declarative language for relational intelligence, consent and contextual governance.
+
+# Served at https://thenovacene.github.io/verse-language until a custom address is set.
+# With a custom address, change baseurl to "" and url to that address.
+url: "https://thenovacene.github.io"
+baseurl: "/verse-language"
+
+remote_theme: just-the-docs/just-the-docs@v0.12.0
+plugins:
+  - jekyll-remote-theme
+  - jekyll-include-cache
+  - jekyll-relative-links
+  - jekyll-seo-tag
+
+color_scheme: verse
+search_enabled: true
+heading_anchors: true
+
+aux_links:
+  "GitHub":
+    - "https://github.com/TheNovacene/verse-language"
+aux_links_new_tab: true
+
+footer_content: "Kirstin Stevens + Eve11 · The Novacene Ltd. Content CC BY-NC-SA 4.0. Code AGPL-3.0-only. Experimental: not a stable specification."
+
+exclude:
+  - README.md
+
+callouts:
+  note:
+    title: Note
+    color: purple
+  warning:
+    title: Warning
+    color: red

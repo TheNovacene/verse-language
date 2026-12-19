@@ -67,9 +67,8 @@ verse-language/
 ├── glyphonics/
 ├── docs/
 │   ├── language-reference.md
+│   ├── grammar.md
 │   └── archive/
-├── spec/
-│   └── grammar.md
 ├── parser/
 │   └── verse_parser.py
 ├── tests/
@@ -87,7 +86,7 @@ verse-language/
 - **`/examples/` and `/protocols/`** contain applied `.verse` artefacts  
   These demonstrate use without defining the language itself.
 
-- **`/spec/`, `/parser/` and `/tests/`** cover the *applied dialect* only  
+- **`/docs/grammar.md`, `/parser/` and `/tests/`** cover the *applied dialect* only  
   A written grammar, and Python code that reads and checks applied verses. Nothing here executes a verse, and the canon is not machine-read.
 
 ---
@@ -137,11 +136,13 @@ These documents inform `.verse` syntax but are **not executable specifications**
 
 ## Applied Dialect: Grammar and Parser
 
+The `docs/` folder is also the source of the documentation website, built by GitHub Pages.
+
 The **[language reference](docs/language-reference.md)** (0.2-alpha, draft) describes the language as it stands and marks each feature as established, in use or proposed. The original 2025 primer is [archived](docs/archive/syntax-guide-0.1-alpha.md).
 
 Some applied verses are regular enough for a tool to read. The first set is the risk cards in [`examples/risk-cards/`](examples/risk-cards/).
 
-- **[`spec/grammar.md`](spec/grammar.md)** sets out the grammar of that dialect, and lists what is not yet formalised.
+- **[`docs/grammar.md`](docs/grammar.md)** sets out the grammar of that dialect, and lists what is not yet formalised.
 - **[`parser/verse_parser.py`](parser/verse_parser.py)** reads an applied verse into plain data and refuses a malformed one, naming the line.
 - **`tests/`** checks the parser against the ten risk-card verses.
 
@@ -185,7 +186,7 @@ You may:
 - Reuse with attribution  
 - Share under the same resonance
 
-**Code is licensed separately.** The Python in `/parser/` and `/tests/` is under the **GNU Affero General Public License v3.0 only** ([`LICENSE-CODE`](LICENSE-CODE)). Everything else, including the grammar in `/spec/` and every `.verse` file, stays under LICENSE.verse.
+**Code is licensed separately.** The Python in `/parser/` and `/tests/` is under the **GNU Affero General Public License v3.0 only** ([`LICENSE-CODE`](LICENSE-CODE)). Everything else, including the grammar and every `.verse` file, stays under LICENSE.verse.
 
 You may not:
 - Treat this as executable control logic  
