@@ -176,6 +176,18 @@ class MalformedVerses(unittest.TestCase):
         self.assertEqual(caught.exception.line, 20)
 
 
+class TheLanguageReference(unittest.TestCase):
+    """An example the reference says the parser reads must really be read."""
+
+    def test_the_checked_example_parses(self):
+        with open(os.path.join(ROOT, "docs", "language-reference.md"), encoding="utf-8") as handle:
+            text = handle.read()
+        marker = "<!-- parser-checked -->\n```verse\n"
+        self.assertEqual(text.count(marker), 1)
+        example = text.split(marker)[1].split("\n```")[0] + "\n"
+        self.assertEqual(parse_verse(example)["name"], "First_Risk")
+
+
 class LibraryChecks(unittest.TestCase):
     def test_an_entry_nobody_declared_is_a_problem(self):
         library = {"Small_Risk": parse_verse(SMALL)}
