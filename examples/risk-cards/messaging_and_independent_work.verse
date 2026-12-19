@@ -5,23 +5,24 @@
 :glyph ∑ ⊕ ⇁ Ψ □ ⚯
 :protocol CVMP.1.1
 :field governance.safety.modality
-:version 0.1-example
+:version 0.2-example
 :card.type mode
 
 :note Delivery mode. Loaded when a learner works alone and contacts adults by message.
       Invented example. No real provision, learner or policy is described.
       Not checked against regulation.
 
-~read.with~ ← Every_Session_Risk | Admission_Gate
+~read.with~ ← Every_Session_Risk | Admission_Gate | Learner_Profile
 
 ---
 
 [ stanza.0 :: metadata.required ]
 
-learner.ref    ← [reference only | no name]
-assessor       ← [role of the person drafting]
-date.assessed  ← [date]
-date.review    ← [date]
+learner.ref        ← [reference only | no name]
+assessor           ← [role of the person assembling]
+date.assessed      ← [date]
+date.review        ← [date]
+assessment.status  = draft
 
 ---
 
@@ -38,12 +39,12 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [self.harm.history]:
-      >> add: Set materials are checked against the learner's known triggers before they are sent.
-    if learner.profile contains [no.filtering.at.home]:
+    if learner.profile contains [wellbeing.response.plan.required]:
+      >> add: Set materials are checked against the response plan before they are sent.
+    if learner.profile contains [home.filtering.absent]:
       >> add: Tasks stay inside the platform. No open web searching is set.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← online.safeguarding.policy §6 [invented]
 authority.ref ← online.safety.law [unchecked]
 
@@ -62,12 +63,12 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [self.harm.history]:
+    if learner.profile contains [wellbeing.response.plan.required]:
       >> escalate: Any message that raises concern reaches the safeguarding lead the same day.
-    if learner.profile contains [seeks.adult.contact]:
+    if learner.profile contains [contact.boundaries.support.required]:
       >> add: Reply times are agreed with the learner and written into their plan.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← online.safeguarding.policy §7 [invented]
 authority.ref ← statutory.safeguarding.guidance [unchecked]
 
@@ -78,6 +79,10 @@ authority.ref ← statutory.safeguarding.guidance [unchecked]
 certifier.must.confirm:
   → The shared inbox has a named person covering it
   → every added control and escalation in this draft has been read
+  → controls.verified ← checked as in place, not only listed
+  → residual.risk.assessed ← low | medium | high, set by the certifier
+
+assessment.status = signed ← only after every line above
 
 ---
 

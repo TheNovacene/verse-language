@@ -5,23 +5,24 @@
 :glyph ∑ ⊕ ⇁ Ψ □ ⚯
 :protocol CVMP.1.1
 :field governance.safety.modality
-:version 0.1-example
+:version 0.2-example
 :card.type mode
 
 :note Delivery mode. Loaded when several learners share a live call.
       Invented example. No real provision, learner or policy is described.
       Not checked against regulation.
 
-~read.with~ ← Every_Session_Risk | Admission_Gate
+~read.with~ ← Every_Session_Risk | Admission_Gate | Learner_Profile
 
 ---
 
 [ stanza.0 :: metadata.required ]
 
-learner.ref    ← [reference only | no name]
-assessor       ← [role of the person drafting]
-date.assessed  ← [date]
-date.review    ← [date]
+learner.ref        ← [reference only | no name]
+assessor           ← [role of the person assembling]
+date.assessed      ← [date]
+date.review        ← [date]
+assessment.status  = draft
 
 ---
 
@@ -38,12 +39,12 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [peer.conflict]:
+    if learner.profile contains [peer.separation.required]:
       >> add: Never placed in a breakout room with the named peer. Groups are set before the session.
-    if learner.profile contains [exploitation.risk]:
+    if learner.profile contains [exposure.protection.required]:
       >> add: Display name shows initials only.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← online.safeguarding.policy §5 [invented]
 authority.ref ← statutory.safeguarding.guidance [unchecked]
 
@@ -62,12 +63,12 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [camera.off]:
+    if learner.profile contains [visual.verification.unavailable]:
       >> add: Never asked to turn the camera on in front of the group.
-    if learner.profile contains [anxiety.in.groups]:
+    if learner.profile contains [group.participation.adjustment.required]:
       >> add: Can take part by chat only. An adult checks in privately in the first five minutes.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← presence.and.belonging.policy §2 [invented]
 authority.ref ← equality.law [unchecked]
 
@@ -78,6 +79,10 @@ authority.ref ← equality.law [unchecked]
 certifier.must.confirm:
   → Chat and breakout settings match this assessment
   → every added control and escalation in this draft has been read
+  → controls.verified ← checked as in place, not only listed
+  → residual.risk.assessed ← low | medium | high, set by the certifier
+
+assessment.status = signed ← only after every line above
 
 ---
 

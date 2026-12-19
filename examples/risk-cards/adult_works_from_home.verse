@@ -5,11 +5,11 @@
 :glyph ∑ ⊕ ⇁ Ψ □ ⚯
 :protocol CVMP.1.1
 :field governance.safety.staff
-:version 0.1-example
+:version 0.2-example
 :card.type staff
 
 :note Staff-facing. Loaded when the adult leading the session works from home.
-      It has no learner-profile rules.
+      It reads no learner profile.
       Invented example. No real provision, learner or policy is described.
       Not checked against regulation.
 
@@ -19,10 +19,11 @@
 
 [ stanza.0 :: metadata.required ]
 
-learner.ref    ← [reference only | no name]
-assessor       ← [role of the person drafting]
-date.assessed  ← [date]
-date.review    ← [date]
+learner.ref        ← [reference only | no name]
+assessor           ← [role of the person assembling]
+date.assessed      ← [date]
+date.review        ← [date]
+assessment.status  = draft
 
 ---
 
@@ -37,7 +38,7 @@ controls.standard:
   → The adult knows who else is on shift
   → There is a named person to call straight after a difficult session
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← lone.working.policy §1 [invented]
 authority.ref ← health.and.safety.law [unchecked]
 
@@ -54,7 +55,7 @@ controls.standard:
   → The screen cannot be seen by others in the home
   → Headphones are used
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← data.protection.policy §5 [invented]
 authority.ref ← data.protection.law [unchecked]
 
@@ -65,6 +66,10 @@ authority.ref ← data.protection.law [unchecked]
 certifier.must.confirm:
   → The adult knows who to call after a difficult session
   → every added control and escalation in this draft has been read
+  → controls.verified ← checked as in place, not only listed
+  → residual.risk.assessed ← low | medium | high, set by the certifier
+
+assessment.status = signed ← only after every line above
 
 ---
 

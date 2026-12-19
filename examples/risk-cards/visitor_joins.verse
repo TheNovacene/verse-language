@@ -5,24 +5,25 @@
 :glyph ∑ ⊕ ⇁ Ψ □ ⚯
 :protocol CVMP.1.1
 :field governance.safety.overlay
-:version 0.1-example
+:version 0.2-example
 :card.type overlay
 
 :note Overlay. Loaded for any session that a visitor joins.
       Invented example. No real provision, learner or policy is described.
       Not checked against regulation.
 
-~read.with~ ← Every_Session_Risk
+~read.with~ ← Every_Session_Risk | Learner_Profile
 
 ---
 
 [ stanza.0 :: metadata.required ]
 
-learner.ref    ← [reference only | no name]
-assessor       ← [role of the person drafting]
-date.assessed  ← [date]
-date.review    ← [date]
-visitor.checks ← [confirmed: yes / no]
+learner.ref        ← [reference only | no name]
+assessor           ← [role of the person assembling]
+date.assessed      ← [date]
+date.review        ← [date]
+assessment.status  = draft
+visitor.checks     ← [confirmed: yes / no]
 
 if visitor.checks != confirmed:
   >> BLOCKING: Visitor's checks not confirmed
@@ -43,10 +44,10 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [exploitation.risk]:
+    if learner.profile contains [exposure.protection.required]:
       >> add: The visitor does not see this learner's name. The learner can join view-only.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← visitors.policy §1 [invented]
 authority.ref ← statutory.safeguarding.guidance [unchecked]
 
@@ -57,6 +58,10 @@ authority.ref ← statutory.safeguarding.guidance [unchecked]
 certifier.must.confirm:
   → A member of staff hosts and stays for the whole visit
   → every added control and escalation in this draft has been read
+  → controls.verified ← checked as in place, not only listed
+  → residual.risk.assessed ← low | medium | high, set by the certifier
+
+assessment.status = signed ← only after every line above
 
 ---
 

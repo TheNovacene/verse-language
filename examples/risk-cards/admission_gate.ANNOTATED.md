@@ -3,14 +3,14 @@
 
 This card is a **gate**. It runs once for each learner, before any session is assessed, and it has no hazards.
 
-The content is invented. It shows how a `.verse` file can hold a provision's risk knowledge. It is not a risk assessment and has not been checked against regulation.
+The content is invented. It shows how a `.verse` file can hold what a provision owes its learners. It is not a risk assessment and has not been checked against regulation.
 
 ---
 
 ## Header
 
 - `:card.type gate` tells a reader that this verse is checked first and only once per learner.
-- `:version 0.1-example` marks it as an example.
+- `:version 0.2-example` marks it as an example.
 
 ## Stanza 1: the gate
 
@@ -32,7 +32,7 @@ if.any.gate.fails:
 - A gate lists conditions, where a hazard node lists controls. Each condition is either confirmed or not.
 - Each condition carries a `resolve` line that names who confirms it.
 - `if.any.gate.fails` raises one block for the whole learner. No session card is read until it clears.
-- The second gate is where a provision's decision to decline a referral is recorded.
+- The second gate is where a provision's decision to decline a referral is recorded. That decision is made here, openly, and not by an unknown entry later on.
 
 ## Stanza 2: human checkpoint
 
@@ -49,4 +49,4 @@ certifier.must.confirm:
 ## What this verse does not do
 
 - It does not decide whether a learner is suitable. It refuses to go on until someone has decided.
-- It does not execute. It declares what the provision has decided, and a tool or a person reads it.
+- It does not execute or enforce. It declares what the provision has decided, and a tool or a person reads it.

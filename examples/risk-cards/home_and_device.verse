@@ -5,7 +5,7 @@
 :glyph ∑ ⊕ ⇁ Ψ □ ⚯
 :protocol CVMP.1.1
 :field governance.safety.overlay
-:version 0.1-example
+:version 0.2-example
 :card.type overlay
 
 :note Overlay. Loaded on top of any delivery mode when the learner works at home
@@ -13,16 +13,17 @@
       Invented example. No real provision, learner or policy is described.
       Not checked against regulation.
 
-~read.with~ ← Every_Session_Risk
+~read.with~ ← Every_Session_Risk | Learner_Profile
 
 ---
 
 [ stanza.0 :: metadata.required ]
 
-learner.ref    ← [reference only | no name]
-assessor       ← [role of the person drafting]
-date.assessed  ← [date]
-date.review    ← [date]
+learner.ref        ← [reference only | no name]
+assessor           ← [role of the person assembling]
+date.assessed      ← [date]
+date.review        ← [date]
+assessment.status  = draft
 
 ---
 
@@ -39,12 +40,12 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [shared.device]:
+    if learner.profile contains [device.shared]:
       >> add: Sign out at the end of every session. No saved passwords.
-    if learner.profile contains [no.filtering.at.home]:
+    if learner.profile contains [home.filtering.absent]:
       >> add: The family is given filtering guidance, and the date is recorded.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← acceptable.use.policy §2 [invented]
 authority.ref ← online.safety.law [unchecked]
 
@@ -62,14 +63,14 @@ controls.standard:
 
 controls.individualise:
   ∑ : scan.learner.profile →
-    if learner.profile contains [shared.room]:
+    if learner.profile contains [private.space.unavailable]:
       >> add: Headphones are used. Sensitive conversations move to a time the learner chooses.
-    if learner.profile contains [unsafe.adult.at.home]:
+    if learner.profile contains [safe.signal.required]:
       >> escalate: Safeguarding lead agrees how the learner can signal that they cannot talk.
       >> BLOCKING: No agreed signal for "I can't talk now"
          resolve ← Safeguarding lead agrees the signal with the learner and tells the session lead.
 
-residual.risk = low
+residual.risk.expected = low
 policy.ref    ← online.safeguarding.policy §3 [invented]
 authority.ref ← statutory.safeguarding.guidance [unchecked]
 
@@ -80,6 +81,10 @@ authority.ref ← statutory.safeguarding.guidance [unchecked]
 certifier.must.confirm:
   → The family has been told what the provision can and cannot filter
   → every added control and escalation in this draft has been read
+  → controls.verified ← checked as in place, not only listed
+  → residual.risk.assessed ← low | medium | high, set by the certifier
+
+assessment.status = signed ← only after every line above
 
 ---
 

@@ -5,7 +5,7 @@
 :glyph ∑ ⊕ ⇁ Ψ □ ⚯
 :protocol CVMP.1.1
 :field governance.safety.gate
-:version 0.1-example
+:version 0.2-example
 :card.type gate
 
 :note Gate. Runs once for each learner, before any session card is loaded.
@@ -17,10 +17,11 @@
 
 [ stanza.0 :: metadata.required ]
 
-learner.ref    ← [reference only | no name]
-assessor       ← [role of the person drafting]
-date.assessed  ← [date]
-date.review    ← [date]
+learner.ref        ← [reference only | no name]
+assessor           ← [role of the person assembling]
+date.assessed      ← [date]
+date.review        ← [date]
+assessment.status  = draft
 
 ---
 
