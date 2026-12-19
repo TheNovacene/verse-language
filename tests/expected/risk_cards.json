@@ -1,0 +1,470 @@
+{
+  "note": "The card data used by the browser tool that these verses were written beside. Invented content. tests/test_parser.py checks that the parsed verses say the same thing.",
+  "cards": {
+    "every_session.verse": {
+      "confirm": [
+        "The learner's location for this session is recorded",
+        "The second adult on shift is named",
+        "The cards loaded for this session have been read together, as one set"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "Nobody knows where the learner is",
+          "could": "Help cannot be sent in an emergency.",
+          "initial": "high",
+          "residual": "low",
+          "standard": [
+            "The learner's location is recorded before the session starts",
+            "The emergency contact is confirmed every term",
+            "A second adult on shift is named and reachable"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "location.varies"
+              ],
+              "add": "Confirm the address at the start of every session, not once a term.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "medical.response.plan.required"
+              ],
+              "add": "The session lead knows the plan and what to do.",
+              "sets": null,
+              "escalate": null,
+              "block": {
+                "what": "Medical response plan not seen by the session lead",
+                "fix": "Session lead reads the plan and records that they have."
+              }
+            }
+          ]
+        },
+        {
+          "title": "A session is recorded, or not recorded, by accident",
+          "could": "A record exists that nobody agreed to, or a needed one is missing.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "The recording setting is checked against the recording policy before joining",
+            "The learner and family know whether sessions are recorded"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "recording.alternative.required"
+              ],
+              "add": "Recording is off for this learner. A second adult joins in its place.",
+              "sets": {
+                "setting": "recording",
+                "value": "off"
+              },
+              "escalate": "Safeguarding lead agrees the alternative arrangement.",
+              "block": null
+            }
+          ]
+        }
+      ]
+    },
+    "live_one_to_one.verse": {
+      "confirm": [
+        "The visibility arrangement for one-to-one sessions is in place"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "Adult and learner alone in a call",
+          "could": "Harm goes unseen, or a concern cannot be looked into afterwards.",
+          "initial": "high",
+          "residual": "low",
+          "standard": [
+            "Sessions happen only on the provision's platform, in scheduled rooms",
+            "A second adult can enter any room without notice",
+            "No contact through personal accounts"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "visual.verification.unavailable"
+              ],
+              "add": "Voice check at the start of each session, and chat check-ins during it.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "interaction.safeguards.required"
+              ],
+              "add": "Every one-to-one session is recorded.",
+              "sets": {
+                "setting": "recording",
+                "value": "on"
+              },
+              "escalate": "Safeguarding lead agrees the visibility arrangement before the first session.",
+              "block": {
+                "what": "One-to-one visibility arrangement not agreed",
+                "fix": "Safeguarding lead agrees the arrangement and records it."
+              }
+            },
+            {
+              "entries": [
+                "exposure.protection.required"
+              ],
+              "add": null,
+              "sets": null,
+              "escalate": "Safeguarding lead reviews whether one-to-one is right for this learner.",
+              "block": {
+                "what": "Safeguarding review of one-to-one not recorded",
+                "fix": "Safeguarding lead records the review and its outcome."
+              }
+            }
+          ]
+        },
+        {
+          "title": "Contact drifts outside sessions",
+          "could": "A private channel forms that the provision cannot see.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "Messages go only through the provision's channels, within stated hours"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "contact.boundaries.support.required"
+              ],
+              "add": "The learner is told which adult replies and when. Out-of-hours messages go to the shared inbox.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        }
+      ]
+    },
+    "live_group.verse": {
+      "confirm": [
+        "Chat and breakout settings match this assessment"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "Learners contact each other privately",
+          "could": "Bullying or pressure happens where no adult can see it.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "Private chat between learners is off",
+            "Every breakout room has an adult in it, or breakout rooms are not used"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "peer.separation.required"
+              ],
+              "add": "Never placed in a breakout room with the named peer. Groups are set before the session.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "exposure.protection.required"
+              ],
+              "add": "Display name shows initials only.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        },
+        {
+          "title": "A learner is put on the spot in front of peers",
+          "could": "The learner stops coming.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "Cameras are optional",
+            "Nobody is asked to read aloud without warning"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "visual.verification.unavailable"
+              ],
+              "add": "Never asked to turn the camera on in front of the group.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "group.participation.adjustment.required"
+              ],
+              "add": "Can take part by chat only. An adult checks in privately in the first five minutes.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        }
+      ]
+    },
+    "messaging_and_independent_work.verse": {
+      "confirm": [
+        "The shared inbox has a named person covering it"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "Harmful content met while working alone",
+          "could": "Distress, with no adult present to notice.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "Set tasks link only to sites an adult has checked",
+            "The learner knows how to report something that upsets them"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "wellbeing.response.plan.required"
+              ],
+              "add": "Set materials are checked against the response plan before they are sent.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "home.filtering.absent"
+              ],
+              "add": "Tasks stay inside the platform. No open web searching is set.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        },
+        {
+          "title": "A message goes unanswered",
+          "could": "A learner who reached out is left without a reply.",
+          "initial": "high",
+          "residual": "low",
+          "standard": [
+            "Every learner message gets a reply within the stated time",
+            "The shared inbox is covered when an adult is away"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "wellbeing.response.plan.required"
+              ],
+              "add": null,
+              "sets": null,
+              "escalate": "Any message that raises concern reaches the safeguarding lead the same day.",
+              "block": null
+            },
+            {
+              "entries": [
+                "contact.boundaries.support.required"
+              ],
+              "add": "Reply times are agreed with the learner and written into their plan.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        }
+      ]
+    },
+    "home_and_device.verse": {
+      "confirm": [
+        "The family has been told what the provision can and cannot filter"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "A device the provision does not control",
+          "could": "Other people reach the learner's account, or filtering is absent.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "The learner signs in with the provision's account only",
+            "The family is told what filtering the provision can and cannot provide"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "device.shared"
+              ],
+              "add": "Sign out at the end of every session. No saved passwords.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "home.filtering.absent"
+              ],
+              "add": "The family is given filtering guidance, and the date is recorded.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        },
+        {
+          "title": "Other people are in the room",
+          "could": "The learner cannot speak freely, or is overheard.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "The family knows when sessions happen and that an adult at home should be aware of them"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "private.space.unavailable"
+              ],
+              "add": "Headphones are used. Sensitive conversations move to a time the learner chooses.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            },
+            {
+              "entries": [
+                "safe.signal.required"
+              ],
+              "add": null,
+              "sets": null,
+              "escalate": "Safeguarding lead agrees how the learner can signal that they cannot talk.",
+              "block": {
+                "what": "No agreed signal for \"I can't talk now\"",
+                "fix": "Safeguarding lead agrees the signal with the learner and tells the session lead."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "visitor_joins.verse": {
+      "confirm": [
+        "A member of staff hosts and stays for the whole visit"
+      ],
+      "card_block": {
+        "what": "Visitor's checks not confirmed",
+        "fix": "Office confirms the checks and records the date."
+      },
+      "hazards": [
+        {
+          "title": "An adult the provision has not vetted meets learners",
+          "could": "A learner is contacted by someone who should not have access.",
+          "initial": "high",
+          "residual": "low",
+          "standard": [
+            "The visitor is never alone with learners",
+            "The visitor joins as a guest, with chat off"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "exposure.protection.required"
+              ],
+              "add": "The visitor does not see this learner's name. The learner can join view-only.",
+              "sets": null,
+              "escalate": null,
+              "block": null
+            }
+          ]
+        }
+      ]
+    },
+    "ai_tool_with_learner.verse": {
+      "confirm": [
+        "The tool is on the provision's approved register"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "A learner tells a tool something an adult needs to know",
+          "could": "A disclosure is made and no person hears it.",
+          "initial": "high",
+          "residual": "low",
+          "standard": [
+            "Only tools on the approved register are used",
+            "Learners are told the tool is not a person, and where to go for help",
+            "An adult reviews how the tool is used"
+          ],
+          "rules": [
+            {
+              "entries": [
+                "wellbeing.response.plan.required",
+                "contact.boundaries.support.required"
+              ],
+              "add": "The tool is used only while an adult is present in the session.",
+              "sets": null,
+              "escalate": "Safeguarding lead agrees whether this learner uses the tool at all.",
+              "block": null
+            }
+          ]
+        }
+      ]
+    },
+    "adult_works_from_home.verse": {
+      "confirm": [
+        "The adult knows who to call after a difficult session"
+      ],
+      "card_block": null,
+      "hazards": [
+        {
+          "title": "The adult is alone after a difficult session",
+          "could": "A concern is not passed on, or the adult is left unsupported.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "The adult knows who else is on shift",
+            "There is a named person to call straight after a difficult session"
+          ],
+          "rules": []
+        },
+        {
+          "title": "The session is seen or heard by the adult's household",
+          "could": "A learner's information reaches someone with no right to it.",
+          "initial": "medium",
+          "residual": "low",
+          "standard": [
+            "The screen cannot be seen by others in the home",
+            "Headphones are used"
+          ],
+          "rules": []
+        }
+      ]
+    }
+  },
+  "entries": [
+    "exposure.protection.required",
+    "interaction.safeguards.required",
+    "safe.signal.required",
+    "contact.boundaries.support.required",
+    "wellbeing.response.plan.required",
+    "group.participation.adjustment.required",
+    "recording.alternative.required",
+    "medical.response.plan.required",
+    "device.shared",
+    "private.space.unavailable",
+    "home.filtering.absent",
+    "location.varies",
+    "visual.verification.unavailable",
+    "peer.separation.required"
+  ],
+  "gate_resolves": [
+    "Office confirms the referral details with the referrer.",
+    "Provision lead records the suitability decision.",
+    "Family or commissioner names the adult and a phone number."
+  ]
+}
