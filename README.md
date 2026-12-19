@@ -65,9 +65,13 @@ verse-language/
 ├── examples/
 ├── protocols/
 ├── glyphonics/
+├── spec/
+│   └── grammar.md
 ├── parser/
-├── schema/
+│   └── verse_parser.py
+├── tests/
 ├── LICENSE.verse
+├── LICENSE-CODE
 └── README.md
 ```
 
@@ -79,6 +83,9 @@ verse-language/
 
 - **`/examples/` and `/protocols/`** contain applied `.verse` artefacts  
   These demonstrate use without defining the language itself.
+
+- **`/spec/`, `/parser/` and `/tests/`** cover the *applied dialect* only  
+  A written grammar, and Python code that reads and checks applied verses. Nothing here executes a verse, and the canon is not machine-read.
 
 ---
 
@@ -125,6 +132,23 @@ These documents inform `.verse` syntax but are **not executable specifications**
 
 ---
 
+## Applied Dialect: Grammar and Parser
+
+Some applied verses are regular enough for a tool to read. The first set is the risk cards in [`examples/risk-cards/`](examples/risk-cards/).
+
+- **[`spec/grammar.md`](spec/grammar.md)** sets out the grammar of that dialect, and lists what is not yet formalised.
+- **[`parser/verse_parser.py`](parser/verse_parser.py)** reads an applied verse into plain data and refuses a malformed one, naming the line.
+- **`tests/`** checks the parser against the ten risk-card verses.
+
+```bash
+python3 parser/verse_parser.py examples/risk-cards
+python3 -m unittest discover tests -v
+```
+
+The parser **reads and checks**. It does not execute, enforce or decide. A verse declares what must hold; enforcement belongs to a separate system, and authorisation stays with a person.
+
+---
+
 ## Relationship to Other Repositories
 
 This repo is part of a wider symbolic stack:
@@ -137,6 +161,9 @@ This repo is part of a wider symbolic stack:
 
 - **EveDAO**  
   Decentralised governance and stewardship architecture.
+
+- **[FLARE](https://github.com/TheNovacene/flare-boundary-engine)**  
+  A relational boundary engine for LLMs. Where `.verse` declares a boundary, FLARE is an example of a system that enforces one at run time.
 
 Each repo has a distinct role.  
 This one defines the **language layer**.
@@ -152,6 +179,8 @@ You may:
 - Remix and adapt non-commercially  
 - Reuse with attribution  
 - Share under the same resonance
+
+**Code is licensed separately.** The Python in `/parser/` and `/tests/` is under the **GNU Affero General Public License v3.0 only** ([`LICENSE-CODE`](LICENSE-CODE)). Everything else, including the grammar in `/spec/` and every `.verse` file, stays under LICENSE.verse.
 
 You may not:
 - Treat this as executable control logic  

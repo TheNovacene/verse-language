@@ -1,3 +1,7 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# Copyright (C) 2026 The Novacene Ltd
+# Code in this repository is licensed under the GNU Affero General Public License v3.0 only. See LICENSE-CODE.
+
 """Tests for parser/verse_parser.py.
 
 Run from the repository root:

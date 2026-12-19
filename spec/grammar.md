@@ -197,3 +197,7 @@ python3 -m unittest discover tests -v
 ```
 
 The tests check three things: the ten verses parse with no problems, the parsed cards say the same as the card data in [`tests/expected/risk_cards.json`](../tests/expected/risk_cards.json), and malformed verses are refused with a message that names the line.
+
+## Licence
+
+This grammar and the verses are content, under the repository's CC BY-NC-SA 4.0 licence ([`LICENSE.verse`](../LICENSE.verse)). The parser and tests are code, under AGPL-3.0-only ([`LICENSE-CODE`](../LICENSE-CODE)).
