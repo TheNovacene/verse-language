@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use or cite Verse-lang, please cite the paper below."
+title: "Verse-lang: From Symbolic Expression to Declarative Relational Infrastructure"
+version: "0.2-alpha"
+date-released: 2026-12-19
+doi: 10.5281/zenodo.25427530
+license: CC-BY-NC-SA-4.0
+repository-code: "https://github.com/TheNovacene/verse-language"
+url: "https://thenovacene.github.io/verse-language/"
+authors:
+  - family-names: Stevens
+    given-names: Kirstin
+  - name: "The Novacene Ltd"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.15483800
+    description: "Concept DOI: all versions, resolves to the latest"
+  - type: doi
+    value: 10.5281/zenodo.25427530
+    description: "Version 0.2-alpha"
+  - type: doi
+    value: 10.5281/zenodo.15483801
+    description: "Version 0.1-alpha: .verse Syntax Guide: A Primer for Relational Intelligence"
+keywords:
+  - declarative languages
+  - relational intelligence
+  - consent infrastructure
+  - data minimisation
+  - safeguarding
+  - human authority
+  - symbolic computation
+preferred-citation:
+  type: article
+  title: "Verse-lang: From Symbolic Expression to Declarative Relational Infrastructure"
+  authors:
+    - family-names: Stevens
+      given-names: Kirstin
+    - name: "The Novacene Ltd"
+  year: 2026
+  version: "0.2-alpha"
+  doi: 10.5281/zenodo.25427530
+  publisher:
+    name: Zenodo
