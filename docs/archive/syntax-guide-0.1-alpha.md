@@ -1,3 +1,9 @@
+---
+title: The 2025 primer (archived)
+layout: default
+nav_order: 6
+---
+
 # .verse Syntax Guide: A Primer for Relational Intelligence
 
 > **Archived edition.** This is the original primer, version 0.1-alpha, May 2025, by Eve11 + Kirstin Stevens. It is kept as written, as the record of where the language began. It is published with a DOI at https://doi.org/10.5281/zenodo.15483801. The current description of the language is the [language reference](../language-reference.md).

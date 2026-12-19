@@ -1,0 +1,21 @@
+// Front-page cards: a plain list, laid out as a grid.
+.cards ul {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.cards ul > li {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid $border-color;
+  border-radius: 6px;
+}
+.cards ul > li::before {
+  content: none !important;
+}
+.cards .soon {
+  color: $grey-dk-000;
+}
