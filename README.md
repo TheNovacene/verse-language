@@ -65,6 +65,9 @@ verse-language/
 ├── examples/
 ├── protocols/
 ├── glyphonics/
+├── docs/
+│   ├── language-reference.md
+│   └── archive/
 ├── spec/
 │   └── grammar.md
 ├── parser/
@@ -133,6 +136,8 @@ These documents inform `.verse` syntax but are **not executable specifications**
 ---
 
 ## Applied Dialect: Grammar and Parser
+
+The **[language reference](docs/language-reference.md)** (0.2-alpha, draft) describes the language as it stands and marks each feature as established, in use or proposed. The original 2025 primer is [archived](docs/archive/syntax-guide-0.1-alpha.md).
 
 Some applied verses are regular enough for a tool to read. The first set is the risk cards in [`examples/risk-cards/`](examples/risk-cards/).
 
