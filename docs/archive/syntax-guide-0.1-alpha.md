@@ -1,7 +1,7 @@
 ---
 title: The 2025 primer (archived)
 layout: default
-nav_order: 6
+nav_order: 8
 ---
 
 # .verse Syntax Guide: A Primer for Relational Intelligence

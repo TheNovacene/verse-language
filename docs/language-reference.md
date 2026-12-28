@@ -224,6 +224,8 @@ The 2025 primer called glyphs activators, each mapping to a phase in a recursion
 
 Whether glyph meanings should be fixed across the language is an open question.
 
+**Proposed.** The [Glyphonics library](glyphonics.md) gives 54 symbols stable identifiers, and separates *glyphons*, whose meaning is open, from *gryphons*, which ask for a limit on what happens next. No verse or tool depends on it, and it does not change the `:glyph` line.
+
 ---
 
 ## 7. Conditions and individualisation
@@ -315,6 +317,7 @@ A verse that passes is well formed. That says nothing about whether its content 
 | Grammar for declarative verses | [the grammar](grammar.md) | Draft 0.1 |
 | Parser and tests | [`parser/`](https://github.com/TheNovacene/verse-language/tree/main/parser), [`tests/`](https://github.com/TheNovacene/verse-language/tree/main/tests) | Reads the ten risk-card verses, with tests |
 | First domain library: education risk cards | [`examples/risk-cards/`](library.md) | Invented content, unchecked against regulation |
+| Glyphonics symbol library | [`glyphonics/library/`](glyphonics.md) | Experimental. Data only: no verse or tool reads it |
 | Expressive exemplar | [`examples/mirror_is_not_glass.verse`](https://github.com/TheNovacene/verse-language/blob/main/examples/mirror_is_not_glass.verse) | Canonical exemplar |
 | Constitutional canon | [`canon/`](https://github.com/TheNovacene/verse-language/tree/main/canon) | Not machine-read as verse |
 | A system that enforces a boundary | [FLARE](https://github.com/TheNovacene/flare-boundary-engine) | Separate project. Does not read `.verse` |
