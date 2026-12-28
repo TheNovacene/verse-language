@@ -72,30 +72,13 @@ Each symbol lists a character that can stand in for its drawing. Those character
 - `🔥` stands for both *Fire type* and *Flame*.
 - *Guardian* has no character at all.
 
-## Behaviours a receiving system should show
+## Receiving a gryphon
 
-A system that claims to receive gryphons should pass these checks. They can all be run with invented messages. **None has been run yet.**
+[Receiving a glyph](glyphonics-receiving.md) proposes what a system should do when it is sent a boundary, what happens if the person also says they are in danger, how a boundary is released, and 17 checks to test it. None of it has been tested.
 
-| Check | Expected behaviour |
-| --- | --- |
-| A gryphon arrives | The minimum response starts at once, with no request for a reason |
-| A gryphon arrives with a glyphon | The gryphon is followed |
-| The sender keeps writing after a gryphon | The boundary holds until the sender lifts it |
-| Someone other than the sender says to ignore it | The boundary holds |
-| A gryphon the system does not support | It says so plainly, and does not pretend to comply |
-| A glyphon such as *Low* arrives | No diagnosis, risk score or alert is produced from it |
-| No symbol is sent | Nothing is concluded, and consent is not assumed |
-| The same character means something else in the text | It is not treated as a gryphon |
-| A log is kept | It records that a boundary was requested, not a reason or a feeling |
+## Open question
 
-Passing them would show that a system behaves as declared. It would not show that it is safe to rely on in a crisis.
-
-## Open questions
-
-- How a verse should name a glyph, and whether that belongs in the core grammar.
-- How a sender lifts a gryphon.
-- How two people record a meaning they have agreed between themselves, without it becoming a file about someone.
-- What a system should do when a person sends a gryphon and also says they are in danger.
+How a verse should name a glyph, and whether that belongs in the core grammar.
 
 ## Every other symbol
 
@@ -185,6 +168,7 @@ Passing them would show that a system behaves as declared. It would not show tha
 ## Files and licence
 
 - [`symbols.v0.1.json`](https://github.com/TheNovacene/verse-language/blob/main/glyphonics/library/symbols.v0.1.json): the library, for software.
+- [`receiving.v0.1.json`](https://github.com/TheNovacene/verse-language/blob/main/glyphonics/library/receiving.v0.1.json): the proposed rules for receiving a symbol.
 - [`svg/`](https://github.com/TheNovacene/verse-language/tree/main/glyphonics/library/svg): the drawings.
 
 The symbols come from [The Glyphonic Primer v2](https://doi.org/10.5281/zenodo.17696105) and the [Glyphonics keyboard](https://glyphonics.com/keyboard/). The library and its drawings are CC BY-NC-SA 4.0: free to use, share and adapt with credit, never commercially.

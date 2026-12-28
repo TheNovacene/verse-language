@@ -151,7 +151,7 @@ Some applied verses are regular enough for a tool to read. The first set is the 
 
 - **[`docs/grammar.md`](docs/grammar.md)** sets out the grammar of that dialect, and lists what is not yet formalised.
 - **[`parser/verse_parser.py`](parser/verse_parser.py)** reads an applied verse into plain data and refuses a malformed one, naming the line.
-- **`tests/`** checks the parser against the ten risk-card verses, and the Glyphonics library against its documentation page.
+- **`tests/`** checks the parser against the ten risk-card verses, and the Glyphonics library against its documentation pages.
 
 ```bash
 python3 parser/verse_parser.py examples/risk-cards
