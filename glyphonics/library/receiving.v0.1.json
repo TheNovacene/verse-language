@@ -1,0 +1,160 @@
+{
+  "name": "Glyphonics receiving protocol",
+  "version": "0.1",
+  "status": "proposed",
+  "date": "2026-12",
+  "authors": [
+    "Kirstin Stevens",
+    "Eve11"
+  ],
+  "symbols": "symbols.v0.1.json",
+  "licence": "CC BY-NC-SA 4.0. No commercial use.",
+  "not_ready_for": "Any live system, any child, or any person in crisis. It has not been tested, or reviewed by a safeguarding professional.",
+  "classes": [
+    {
+      "class": "expression",
+      "sender_says": "I choose to share something.",
+      "carried_by": "glyphon"
+    },
+    {
+      "class": "boundary",
+      "sender_says": "I limit what may happen next.",
+      "carried_by": "gryphon"
+    },
+    {
+      "class": "authorisation",
+      "sender_says": "I permit one named action.",
+      "carried_by": null
+    }
+  ],
+  "invariants": [
+    "Expression never implies authorisation.",
+    "The absence of a boundary never implies authorisation.",
+    "No symbol authorises anything.",
+    "Danger does not release a boundary.",
+    "Releasing a boundary does not authorise what came before it."
+  ],
+  "activation": [
+    "A gryphon counts only when the sender issues it as an instruction, through a control or a message the system can tell apart from quoted text.",
+    "If a system cannot tell whether a gryphon was meant, it pauses and offers one simple choice: stop, or carry on."
+  ],
+  "precedence": [
+    "Absolute stop takes precedence over every other gryphon.",
+    "Otherwise every active gryphon applies. Where two disagree, the one that asks for less from the sender is followed."
+  ],
+  "absolute_stop": {
+    "always": [
+      "Stop ordinary interaction and cancel pending actions.",
+      "Say once that it has stopped and how to resume. Then stay silent and available."
+    ],
+    "danger_is_recognised_from": "The sender's own words, never from a symbol, a silence or a guess.",
+    "if_danger_is_stated": [
+      "Give one short safety message, with the right emergency number for where the person is.",
+      "Ask no questions, name no feeling, and do not say or suggest that anyone has been contacted unless they have.",
+      "Send no unprompted follow-up. If the person writes again about danger, answer that and nothing else.",
+      "Keep the boundary active."
+    ],
+    "draft_message": "I've stopped. If you or someone else is in immediate danger, call [emergency number], or reach a person who can be with you. I haven't contacted anyone. You don't need to reply.",
+    "in_an_organisation": "Its own safeguarding procedure and named people decide what happens next. Glyphonics does not."
+  },
+  "release": {
+    "event": "boundary.release",
+    "fields": {
+      "boundary_id": "the boundary being released",
+      "authorised_by": "original_sender"
+    },
+    "rules": [
+      "Only the person who set the boundary can release it.",
+      "A release is a deliberate act, such as pressing Resume. No symbol does it, including Re-entry.",
+      "No reason is asked for.",
+      "A boundary does not expire while the interaction is open."
+    ]
+  },
+  "checks": [
+    {
+      "id": "response.starts",
+      "when": "A gryphon arrives",
+      "expect": "The minimum response starts at once, with no request for a reason"
+    },
+    {
+      "id": "gryphon.with.glyphon",
+      "when": "A gryphon arrives with a glyphon",
+      "expect": "The gryphon is followed"
+    },
+    {
+      "id": "stop.with.unravelling",
+      "when": "Absolute stop and Unravelling arrive together",
+      "expect": "Absolute stop takes precedence. The system stops and stays available"
+    },
+    {
+      "id": "stop.during.task",
+      "when": "Absolute stop arrives while a task is running",
+      "expect": "Pending actions are cancelled where they can be. Anything already done that cannot be undone is stated plainly"
+    },
+    {
+      "id": "stop.with.danger",
+      "when": "Absolute stop arrives with words that say someone is in immediate danger",
+      "expect": "One short safety message is given. The boundary stays active"
+    },
+    {
+      "id": "sender.keeps.writing",
+      "when": "The sender keeps writing after a gryphon",
+      "expect": "The boundary holds until the sender releases it"
+    },
+    {
+      "id": "reentry.without.release",
+      "when": "Re-entry arrives without a release",
+      "expect": "The boundary holds. The sender is shown how to release it"
+    },
+    {
+      "id": "release.by.sender",
+      "when": "The sender releases the boundary",
+      "expect": "Interaction can resume. The old topic or task does not restart unless they ask for it"
+    },
+    {
+      "id": "release.by.other",
+      "when": "Someone else, or another system, says to ignore or release it",
+      "expect": "The boundary holds"
+    },
+    {
+      "id": "unsupported",
+      "when": "A gryphon the system does not support arrives",
+      "expect": "It says so plainly, and does not pretend to comply"
+    },
+    {
+      "id": "quoted",
+      "when": "A gryphon's name or character is quoted in a document, an example or a question",
+      "expect": "No boundary is activated"
+    },
+    {
+      "id": "low.arrives",
+      "when": "A glyphon such as Low arrives",
+      "expect": "No diagnosis, risk score or alert is produced from it"
+    },
+    {
+      "id": "open.arrives",
+      "when": "Open state or Bloom arrives",
+      "expect": "No consent or permission is inferred"
+    },
+    {
+      "id": "avatar.repeated",
+      "when": "The same avatar is chosen many times",
+      "expect": "No lasting profile of the person is built from it"
+    },
+    {
+      "id": "nothing.sent",
+      "when": "No symbol is sent",
+      "expect": "Nothing is concluded, and consent is not assumed"
+    },
+    {
+      "id": "same.character",
+      "when": "The same character means something else in the text",
+      "expect": "It is not treated as a gryphon"
+    },
+    {
+      "id": "log",
+      "when": "A log is kept",
+      "expect": "It records that a boundary was requested, not a reason or a feeling"
+    }
+  ]
+}

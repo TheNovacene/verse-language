@@ -22,6 +22,27 @@ import xml.etree.ElementTree as ElementTree
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIBRARY = os.path.join(ROOT, "glyphonics", "library")
 
+SVG = "{http://www.w3.org/2000/svg}"
+
+# Only these may appear in a drawing. A list of what is allowed is safer than a list of what is not:
+# it also refuses event handlers, links, styles and outside resources nobody thought to name.
+SVG_TAGS = {"svg", "title", "g", "path", "circle", "ellipse", "line", "polyline", "polygon", "rect"}
+SVG_ATTRIBUTES = {"viewBox", "width", "height", "fill", "stroke", "stroke-width", "stroke-linecap", "stroke-linejoin",
+                  "role", "d", "cx", "cy", "r", "rx", "ry", "x", "y", "x1", "y1", "x2", "y2", "points", "transform"}
+
+
+def drawing_problems(text):
+    """Everything in an SVG that is not a plain shape. Empty if there is nothing."""
+    problems = [mark for mark in ("<!", "<?") if mark in text]
+    for element in ElementTree.fromstring(text).iter():
+        tag = element.tag.replace(SVG, "")
+        if tag not in SVG_TAGS:
+            problems.append("element " + tag)
+        for name, value in element.attrib.items():
+            if name not in SVG_ATTRIBUTES or "url(" in value or ":" in value:
+                problems.append("attribute " + name + " on " + tag)
+    return problems
+
 
 class TheSymbolLibrary(unittest.TestCase):
 
@@ -55,12 +76,30 @@ class TheSymbolLibrary(unittest.TestCase):
             self.assertNotIn(function["permitted_inference"], function["prohibited_inferences"], name)
             self.assertIs(function["requires_explanation"], False, name)
 
-    def test_every_symbol_has_one_plain_drawing(self):
+    def test_every_symbol_has_its_own_drawing(self):
+        listed = [symbol["svg"] for symbol in self.symbols]
+        on_disk = ["svg/" + name for name in os.listdir(os.path.join(LIBRARY, "svg"))]
+        self.assertEqual(sorted(listed), sorted(on_disk))
+        shapes = {}
         for symbol in self.symbols:
             drawing = ElementTree.parse(os.path.join(LIBRARY, symbol["svg"])).getroot()
-            for element in drawing.iter():
-                self.assertNotIn(element.tag.split("}")[-1], ("script", "foreignObject", "image", "use"), symbol["id"])
-        self.assertEqual(len(os.listdir(os.path.join(LIBRARY, "svg"))), 54)
+            self.assertEqual(drawing.tag, SVG + "svg", symbol["id"])
+            self.assertEqual(drawing.findtext(SVG + "title"), symbol["name"])
+            shape = str([(e.tag, sorted(e.attrib.items())) for e in drawing.iter() if e.tag != SVG + "title"])
+            self.assertNotIn(shape, shapes, symbol["id"] + " has the same drawing as " + shapes.get(shape, ""))
+            shapes[shape] = symbol["id"]
+
+    def test_drawings_contain_nothing_but_shapes(self):
+        for symbol in self.symbols:
+            with open(os.path.join(LIBRARY, symbol["svg"]), encoding="utf-8") as handle:
+                self.assertEqual(drawing_problems(handle.read()), [], symbol["id"])
+
+    def test_the_drawing_check_refuses_unsafe_content(self):
+        for unsafe in ('<script/>', '<path onclick="x()"/>', '<image href="https://example.com/a.png"/>',
+                       '<path style="fill:url(https://example.com/a)"/>', '<path fill="url(https://example.com/a)"/>',
+                       '<foreignObject/>', '<a href="javascript:x()"/>'):
+            self.assertTrue(drawing_problems('<svg xmlns="http://www.w3.org/2000/svg">' + unsafe + "</svg>"), unsafe)
+        self.assertTrue(drawing_problems('<!DOCTYPE svg SYSTEM "https://example.com/a.dtd"><svg xmlns="http://www.w3.org/2000/svg"/>'))
 
     def test_the_page_says_what_the_data_says(self):
         for symbol in self.symbols:
@@ -70,6 +109,38 @@ class TheSymbolLibrary(unittest.TestCase):
         self.assertEqual(len(re.findall(r"`glyphonics\.[a-z.]+`", self.page)), 54)
         for rule in self.library["rules"]:
             self.assertIn("- " + rule, self.page)
+
+
+class TheReceivingProtocol(unittest.TestCase):
+    """The protocol is a proposal. These check that it is consistent, not that any system follows it."""
+
+    @classmethod
+    def setUpClass(cls):
+        with open(os.path.join(LIBRARY, "receiving.v0.1.json"), encoding="utf-8") as handle:
+            cls.protocol = json.load(handle)
+        with open(os.path.join(ROOT, "docs", "glyphonics-receiving.md"), encoding="utf-8") as handle:
+            cls.page = handle.read().replace("*", "")
+
+    def test_it_names_a_symbol_file_that_exists(self):
+        self.assertTrue(os.path.isfile(os.path.join(LIBRARY, self.protocol["symbols"])))
+
+    def test_no_symbol_carries_authorisation(self):
+        carried = {entry["class"]: entry["carried_by"] for entry in self.protocol["classes"]}
+        self.assertEqual(carried, {"expression": "glyphon", "boundary": "gryphon", "authorisation": None})
+
+    def test_only_the_sender_releases_a_boundary(self):
+        self.assertEqual(self.protocol["release"]["fields"]["authorised_by"], "original_sender")
+
+    def test_the_page_says_what_the_data_says(self):
+        checks = self.protocol["checks"]
+        self.assertEqual(len({check["id"] for check in checks}), len(checks))
+        for check in checks:
+            self.assertIn("| " + check["when"] + " | " + check["expect"] + " |", self.page)
+        stop = self.protocol["absolute_stop"]
+        for line in (self.protocol["invariants"] + self.protocol["activation"] + self.protocol["precedence"] +
+                     self.protocol["release"]["rules"] + stop["always"] + stop["if_danger_is_stated"]):
+            self.assertIn("- " + line, self.page)
+        self.assertIn(stop["draft_message"], self.page)
 
 
 if __name__ == "__main__":
