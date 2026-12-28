@@ -134,6 +134,9 @@ This repository includes foundational texts for **glyphonics** — the study of 
 - **morphic-containment.md**  
   Formal protocol for ⇌⊛ morphic containers — structures that flex without losing coherence.
 
+- **[`glyphonics/library/`](glyphonics/library/)** (experimental)  
+  The 54 Glyphonics symbols with stable identifiers, drawings and the inferences a reader must not make. Explained in [`docs/glyphonics.md`](docs/glyphonics.md).
+
 These documents inform `.verse` syntax but are **not executable specifications**.
 
 ---
@@ -148,7 +151,7 @@ Some applied verses are regular enough for a tool to read. The first set is the 
 
 - **[`docs/grammar.md`](docs/grammar.md)** sets out the grammar of that dialect, and lists what is not yet formalised.
 - **[`parser/verse_parser.py`](parser/verse_parser.py)** reads an applied verse into plain data and refuses a malformed one, naming the line.
-- **`tests/`** checks the parser against the ten risk-card verses.
+- **`tests/`** checks the parser against the ten risk-card verses, and the Glyphonics library against its documentation page.
 
 ```bash
 python3 parser/verse_parser.py examples/risk-cards
