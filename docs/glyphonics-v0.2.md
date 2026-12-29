@@ -5,7 +5,7 @@ layout: default
 
 # Companion — experimental relational extension
 
-Version 0.2 proposes the 55th symbol. [Version 0.1](glyphonics.html), its original drawings, and the [receiving protocol](glyphonics-receiving.html) remain unchanged.
+Version 0.2 proposes the 55th symbol. [Version 0.1](glyphonics.html), its original drawings, and the [receiving protocol](glyphonics-receiving.html) remain unchanged. The next additive extension is [Unpledged (0.3)](glyphonics-v0.3.html).
 
 **Experimental declaration only.** Not connected to FLARE or the verse-lang parser, and not tested against a receiving system.
 {: .warning }

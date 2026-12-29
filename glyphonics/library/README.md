@@ -1,9 +1,10 @@
 # Glyphonics symbol library
 
-**Status: experimental, versions 0.1 and 0.2.** No parser, verse or enforcement system reads this yet.
+**Status: experimental, versions 0.1, 0.2 and 0.3.** No parser, verse or enforcement system reads this yet.
 
 - `symbols.v0.1.json` holds 54 symbols, each with a stable identifier, a default meaning and a drawing. Gryphons also have a minimum response.
 - `symbols.v0.2.json` preserves the original 54 and adds the experimental Companion glyphon (55 symbols). Its drawing is in `extensions/` so the earlier manifest and drawing set remain intact. The receiving protocol remains pinned to 0.1.
+- `symbols.v0.3.json` preserves all 55 definitions from 0.2 and adds Unpledged (56 symbols). Its drawing is also in `extensions/`.
 - `receiving.v0.1.json` proposes how a system should receive a symbol, with checks. Not ready for live use.
 - `svg/` holds the drawings.
 
