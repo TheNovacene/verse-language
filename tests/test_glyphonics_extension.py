@@ -32,8 +32,8 @@ class CompanionExtension(unittest.TestCase):
         self.assertEqual(self.symbol["function"], "expression")
         self.assertIsNone(self.symbol["character"])
         self.assertNotIn("minimum_response", self.symbol)
-        self.assertTrue({"consent", "permission_to_touch", "sexual_authorisation",
-                         "romantic_commitment", "future_desire", "boundary_release"}
+        self.assertTrue({"consent", "permission_to_touch", "agreement_to_activity",
+                         "closer_relationship", "future_commitment", "boundary_release"}
                         <= set(self.symbol["prohibited_inferences"]))
 
     def test_drawing_and_documentation_agree(self):

@@ -602,16 +602,16 @@
       "name": "Companion",
       "family": "relational",
       "function": "expression",
-      "default_meaning": "affection without sexual desire or invitation",
-      "default_wording": "My affection is real, even where sexual desire is absent. I cherish the ground we share.",
+      "default_meaning": "care and connection without asking for more",
+      "default_wording": "I care about you, just as we are.",
       "character": null,
       "svg": "extensions/relational-companion.svg",
       "prohibited_inferences": [
         "consent",
         "permission_to_touch",
-        "sexual_authorisation",
-        "romantic_commitment",
-        "future_desire",
+        "agreement_to_activity",
+        "closer_relationship",
+        "future_commitment",
         "boundary_release"
       ],
       "source": "Experimental Glyphonics relational extension, December 2026; glyphonics.com (site ID relational-companion)"
@@ -622,7 +622,7 @@
       "family": "relational",
       "function": "expression",
       "default_meaning": "the right to leave a future choice undecided without a promise of later",
-      "default_wording": "I am not ready to make decisions or promises. Please let my future remain mine to choose.",
+      "default_wording": "I’m not ready to decide.",
       "character": null,
       "svg": "extensions/relational-unpledged.svg",
       "prohibited_inferences": [

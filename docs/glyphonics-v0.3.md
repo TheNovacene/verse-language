@@ -16,9 +16,9 @@ Version 0.3 proposes the 56th symbol. [Version 0.1](glyphonics.html), [Companion
 
 ![Unpledged: open circle with two unchosen paths](https://raw.githubusercontent.com/TheNovacene/verse-language/main/glyphonics/library/extensions/relational-unpledged.svg)
 
-> I am not ready to make decisions or promises. Please let my future remain mine to choose.
+> I’m not ready to decide.
 
-An open circle contains two possible paths; neither has been chosen. This expression is applicable to personal or professional choices.
+An open circle contains two possible paths; neither has been chosen. This expression is applicable to personal or professional choices, including everyday choices about games, joining a group or answering a question.
 
 - Unpledged is a glyphon, not a gryphon or authorisation. Not now is not a promise of later.
 - Do not infer consent, agreement, a deadline, an obligation to explain or decide, future commitment or release of a boundary. All general prohibited inferences from version 0.1 apply.
