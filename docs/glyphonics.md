@@ -11,6 +11,8 @@ Glyphonics is a set of symbols people can send when words cost too much. This li
 **Experimental, version 0.1.** No parser, verse or enforcement system reads this library yet. Nothing here has been tested with an AI system, or with the people it is meant to help.
 {: .warning }
 
+Separately versioned experimental relational extensions propose the 55th, 56th and 57th symbols: [Companion (0.2)](glyphonics-v0.2.html), [Unpledged (0.3)](glyphonics-v0.3.html) and [Heard (0.4)](glyphonics-v0.4.html). None alters this version or the receiving protocol.
+
 To use the symbols rather than read about them, go to [Send a glyph](https://glyphonics.com/send/).
 
 ## Where it sits

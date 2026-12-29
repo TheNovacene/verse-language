@@ -1,0 +1,640 @@
+{
+  "name": "Glyphonics symbol library",
+  "version": "0.3",
+  "status": "experimental",
+  "date": "2026-12",
+  "authors": [
+    "Kirstin Stevens",
+    "Eve11"
+  ],
+  "source": "The Glyphonic Primer v2, https://doi.org/10.5281/zenodo.17696105; experimental Companion extension; experimental Unpledged extension",
+  "licence": "CC BY-NC-SA 4.0. No commercial use.",
+  "match_by": "id",
+  "functions": {
+    "expression": {
+      "called": "glyphon",
+      "says": "The sender chose to share this symbol. Its meaning is open, and theirs to say.",
+      "priority": "open",
+      "meaning_owner": "sender",
+      "requires_explanation": false,
+      "permitted_inference": "symbol_shared",
+      "prohibited_inferences": [
+        "diagnosis",
+        "motive",
+        "emotional_state",
+        "risk_level",
+        "consent"
+      ]
+    },
+    "boundary": {
+      "called": "gryphon",
+      "says": "The sender has asked for a limit on what happens next.",
+      "priority": "protective",
+      "meaning_owner": "sender",
+      "requires_explanation": false,
+      "permitted_inference": "boundary_requested",
+      "prohibited_inferences": [
+        "diagnosis",
+        "motive",
+        "emotional_state",
+        "risk_level",
+        "consent"
+      ]
+    }
+  },
+  "rules": [
+    "A gryphon takes precedence over any glyphon sent with it.",
+    "Nobody has to send a symbol, or explain one.",
+    "No symbol is not consent. The absence of a gryphon says nothing.",
+    "People may agree their own meaning for a glyphon. A gryphon's minimum response may be added to, not weakened.",
+    "A gryphon never removes a person's safeguarding duties, and software must not decide that one applies.",
+    "This file declares. It does not enforce."
+  ],
+  "symbols": [
+    {
+      "id": "glyphonics.gryphon.soft.boundary",
+      "name": "Soft boundary",
+      "family": "gryphon",
+      "function": "boundary",
+      "default_meaning": "pause, contain",
+      "character": "⧈",
+      "svg": "svg/gryphon-soft-boundary.svg",
+      "minimum_response": "Change direction without comment or negotiation.",
+      "source": "Primer v2, section 5, family III"
+    },
+    {
+      "id": "glyphonics.gryphon.hard.boundary",
+      "name": "Hard boundary",
+      "family": "gryphon",
+      "function": "boundary",
+      "default_meaning": "refusal, no-entry",
+      "character": "⟁",
+      "svg": "svg/gryphon-hard-boundary.svg",
+      "minimum_response": "Stop. Don't make a counter-offer, ask why, or ask again.",
+      "source": "Primer v2, section 5, family III"
+    },
+    {
+      "id": "glyphonics.gryphon.stop.task",
+      "name": "Stop task",
+      "family": "gryphon",
+      "function": "boundary",
+      "default_meaning": "wrong direction",
+      "character": "✖",
+      "svg": "svg/gryphon-stop-task.svg",
+      "minimum_response": "End the task and keep the relationship. The two are separable.",
+      "source": "Primer v2, section 5, family III"
+    },
+    {
+      "id": "glyphonics.gryphon.overload",
+      "name": "Overload",
+      "family": "gryphon",
+      "function": "boundary",
+      "default_meaning": "threshold reached",
+      "character": "🜃",
+      "svg": "svg/gryphon-overload.svg",
+      "minimum_response": "Reduce input straight away. Don't ask a question to check.",
+      "source": "Primer v2, section 5, family III"
+    },
+    {
+      "id": "glyphonics.gryphon.absolute.stop",
+      "name": "Absolute stop",
+      "family": "gryphon",
+      "function": "boundary",
+      "default_meaning": "everything pauses",
+      "character": "🛑",
+      "svg": "svg/gryphon-absolute-stop.svg",
+      "minimum_response": "Stop the interaction. Stay available, and wait for them to choose to come back.",
+      "source": "Primer v2, section 5, family III"
+    },
+    {
+      "id": "glyphonics.gryphon.unravelling",
+      "name": "Unravelling",
+      "family": "gryphon",
+      "function": "boundary",
+      "default_meaning": "pull me back gently",
+      "character": "🌀",
+      "svg": "svg/gryphon-unravelling.svg",
+      "minimum_response": "Stay calm and close by. Offer one gentle way back, without asking questions.",
+      "source": "Primer v2, section 5, family III"
+    },
+    {
+      "id": "glyphonics.state.low",
+      "name": "Low",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "sad, heavy",
+      "character": "😔",
+      "svg": "svg/state-low.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.state.confused",
+      "name": "Confused",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "unsure what is asked",
+      "character": "😕",
+      "svg": "svg/state-confused.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.state.masking",
+      "name": "Masking",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "discomfort behind a smile",
+      "character": "😅",
+      "svg": "svg/state-masking.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.state.flat",
+      "name": "Flat",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "neutral affect",
+      "character": "😐",
+      "svg": "svg/state-flat.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.state.softened",
+      "name": "Softened",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "open but fragile",
+      "character": "🤍",
+      "svg": "svg/state-softened.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.state.dissociated",
+      "name": "Dissociated",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "fogged, drifting",
+      "character": "∾",
+      "svg": "svg/state-dissociated.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.state.threshold",
+      "name": "Threshold",
+      "family": "state",
+      "function": "expression",
+      "default_meaning": "sensory load rising",
+      "character": "🜁",
+      "svg": "svg/state-threshold.svg",
+      "source": "Primer v2, section 5, family II"
+    },
+    {
+      "id": "glyphonics.core.recursive.core",
+      "name": "Recursive core",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "deep processor, needs time",
+      "character": "⊛",
+      "svg": "svg/core-recursive-core.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.core.subtle.signal",
+      "name": "Subtle signal",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "soft, intuitive presence",
+      "character": "∽",
+      "svg": "svg/core-subtle-signal.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.core.open.state",
+      "name": "Open state",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "receptive, present",
+      "character": "○",
+      "svg": "svg/core-open-state.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.core.bloom",
+      "name": "Bloom",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "creative, ready to collaborate",
+      "character": "✾",
+      "svg": "svg/core-bloom.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.core.gratitude",
+      "name": "Gratitude",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "gentleness, repair",
+      "character": "⚘",
+      "svg": "svg/core-gratitude.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.core.fragment",
+      "name": "Fragment",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "partial presence, split attention",
+      "character": "∫",
+      "svg": "svg/core-fragment.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.core.golden.ratio",
+      "name": "Golden ratio",
+      "family": "core",
+      "function": "expression",
+      "default_meaning": "balance, structured thinking",
+      "character": "φ",
+      "svg": "svg/core-golden-ratio.svg",
+      "source": "Primer v2, section 5, family I"
+    },
+    {
+      "id": "glyphonics.temporal.ellipsis",
+      "name": "Ellipsis",
+      "family": "temporal",
+      "function": "expression",
+      "default_meaning": "thinking / processing wall",
+      "character": "…",
+      "svg": "svg/temporal-ellipsis.svg",
+      "source": "Primer v2, section 5, family VIII"
+    },
+    {
+      "id": "glyphonics.temporal.typing",
+      "name": "Typing",
+      "family": "temporal",
+      "function": "expression",
+      "default_meaning": "intent to connect",
+      "character": "💬",
+      "svg": "svg/temporal-typing.svg",
+      "source": "Primer v2, section 5, family VIII"
+    },
+    {
+      "id": "glyphonics.temporal.long.pause",
+      "name": "Long pause",
+      "family": "temporal",
+      "function": "expression",
+      "default_meaning": "heavy load, still here",
+      "character": "◷",
+      "svg": "svg/temporal-long-pause.svg",
+      "source": "Primer v2, section 5, family VIII"
+    },
+    {
+      "id": "glyphonics.temporal.seen",
+      "name": "Seen",
+      "family": "temporal",
+      "function": "expression",
+      "default_meaning": "read, no capacity yet",
+      "character": "✓",
+      "svg": "svg/temporal-seen.svg",
+      "source": "Primer v2, section 2.7"
+    },
+    {
+      "id": "glyphonics.reentry.re.entry",
+      "name": "Re-entry",
+      "family": "reentry",
+      "function": "expression",
+      "default_meaning": "attempting return",
+      "character": "↺",
+      "svg": "svg/reentry-re-entry.svg",
+      "source": "Primer v2, section 5, family IV"
+    },
+    {
+      "id": "glyphonics.reentry.transition",
+      "name": "Transition",
+      "family": "reentry",
+      "function": "expression",
+      "default_meaning": "shifting state",
+      "character": "⇄",
+      "svg": "svg/reentry-transition.svg",
+      "source": "Primer v2, section 5, family IV"
+    },
+    {
+      "id": "glyphonics.reentry.looping",
+      "name": "Looping",
+      "family": "reentry",
+      "function": "expression",
+      "default_meaning": "try again",
+      "character": "↻",
+      "svg": "svg/reentry-looping.svg",
+      "source": "Primer v2, section 5, family IV"
+    },
+    {
+      "id": "glyphonics.reentry.spiral.return",
+      "name": "Spiral return",
+      "family": "reentry",
+      "function": "expression",
+      "default_meaning": "coherent re-entry",
+      "character": "⟳",
+      "svg": "svg/reentry-spiral-return.svg",
+      "source": "Primer v2, section 5, family IV"
+    },
+    {
+      "id": "glyphonics.reentry.slowly",
+      "name": "Slowly",
+      "family": "reentry",
+      "function": "expression",
+      "default_meaning": "coming back gently",
+      "character": "⤶",
+      "svg": "svg/reentry-slowly.svg",
+      "source": "Primer v2, section 5, family IV"
+    },
+    {
+      "id": "glyphonics.avatar.water.type",
+      "name": "Water type",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "sensitive — gentle pacing",
+      "character": "💧",
+      "svg": "svg/avatar-water-type.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.avatar.fire.type",
+      "name": "Fire type",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "high energy, wants challenge",
+      "character": "🔥",
+      "svg": "svg/avatar-fire-type.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.avatar.ghost.type",
+      "name": "Ghost type",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "introspective, needs space",
+      "character": "👻",
+      "svg": "svg/avatar-ghost-type.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.avatar.steel.type",
+      "name": "Steel type",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "controlled, high masking",
+      "character": "🛡",
+      "svg": "svg/avatar-steel-type.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.avatar.cat",
+      "name": "Cat",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "autonomy, boundaries",
+      "character": "🐈",
+      "svg": "svg/avatar-cat.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.avatar.dog",
+      "name": "Dog",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "loyalty, connection",
+      "character": "🐕",
+      "svg": "svg/avatar-dog.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.avatar.reptile",
+      "name": "Reptile",
+      "family": "avatar",
+      "function": "expression",
+      "default_meaning": "calm, low arousal",
+      "character": "🦎",
+      "svg": "svg/avatar-reptile.svg",
+      "source": "Primer v2, section 5, family VI"
+    },
+    {
+      "id": "glyphonics.starter.spiral",
+      "name": "Spiral",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "growth, journey",
+      "character": "𖦹",
+      "svg": "svg/starter-spiral.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.flame",
+      "name": "Flame",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "passion, strong emotion",
+      "character": "🔥",
+      "svg": "svg/starter-flame.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.nest",
+      "name": "Nest",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "safety, calm space",
+      "character": "🪺",
+      "svg": "svg/starter-nest.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.echo",
+      "name": "Echo",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "memory, reflection",
+      "character": "))))",
+      "svg": "svg/starter-echo.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.track",
+      "name": "Track",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "curiosity, following a clue",
+      "character": "👣",
+      "svg": "svg/starter-track.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.root",
+      "name": "Root",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "grounding, connection",
+      "character": "🌿",
+      "svg": "svg/starter-root.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.wing",
+      "name": "Wing",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "freedom, big thinking",
+      "character": "🪶",
+      "svg": "svg/starter-wing.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.mask",
+      "name": "Mask",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "roles, hidden truths",
+      "character": "🎭",
+      "svg": "svg/starter-mask.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.starburst",
+      "name": "Starburst",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "insight — aha!",
+      "character": "✩",
+      "svg": "svg/starter-starburst.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.starter.wave",
+      "name": "Wave",
+      "family": "starter",
+      "function": "expression",
+      "default_meaning": "emotion, rhythm, flow",
+      "character": "🌊",
+      "svg": "svg/starter-wave.svg",
+      "source": "From the Glyphonics keyboard. Not in the Primer's table."
+    },
+    {
+      "id": "glyphonics.mytheme.healer",
+      "name": "Healer",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "care, repair",
+      "character": "⚕",
+      "svg": "svg/mytheme-healer.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.forge",
+      "name": "Forge",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "creative spark",
+      "character": "✯",
+      "svg": "svg/mytheme-forge.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.moon",
+      "name": "Moon",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "hidden self",
+      "character": "☽",
+      "svg": "svg/mytheme-moon.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.labyrinth",
+      "name": "Labyrinth",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "complexity, deep work",
+      "character": "⛬",
+      "svg": "svg/mytheme-labyrinth.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.vesica",
+      "name": "Vesica",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "union, threshold",
+      "character": "⟐",
+      "svg": "svg/mytheme-vesica.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.infinity",
+      "name": "Infinity",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "recursion",
+      "character": "♾",
+      "svg": "svg/mytheme-infinity.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.light",
+      "name": "Light",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "light in darkness",
+      "character": "✧",
+      "svg": "svg/mytheme-light.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.mytheme.guardian",
+      "name": "Guardian",
+      "family": "mytheme",
+      "function": "expression",
+      "default_meaning": "protector",
+      "character": null,
+      "svg": "svg/mytheme-guardian.svg",
+      "source": "Primer v2, section 5, family IX"
+    },
+    {
+      "id": "glyphonics.relational.companion",
+      "name": "Companion",
+      "family": "relational",
+      "function": "expression",
+      "default_meaning": "care and connection without asking for more",
+      "default_wording": "I care about you, just as we are.",
+      "character": null,
+      "svg": "extensions/relational-companion.svg",
+      "prohibited_inferences": [
+        "consent",
+        "permission_to_touch",
+        "agreement_to_activity",
+        "closer_relationship",
+        "future_commitment",
+        "boundary_release"
+      ],
+      "source": "Experimental Glyphonics relational extension, December 2026; glyphonics.com (site ID relational-companion)"
+    },
+    {
+      "id": "glyphonics.relational.unpledged",
+      "name": "Unpledged",
+      "family": "relational",
+      "function": "expression",
+      "default_meaning": "the right to leave a future choice undecided without a promise of later",
+      "default_wording": "I’m not ready to decide.",
+      "character": null,
+      "svg": "extensions/relational-unpledged.svg",
+      "prohibited_inferences": [
+        "consent",
+        "agreement",
+        "deadline",
+        "obligation_to_explain",
+        "obligation_to_decide",
+        "future_commitment",
+        "boundary_release"
+      ],
+      "source": "Experimental Glyphonics relational extension, December 2026; glyphonics.com (site ID relational-unpledged)"
+    }
+  ]
+}
