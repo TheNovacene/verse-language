@@ -5,7 +5,7 @@ layout: default
 
 # Unpledged — experimental relational extension
 
-Version 0.3 proposes the 56th symbol. [Version 0.1](glyphonics.html), [Companion (0.2)](glyphonics-v0.2.html), their drawings and the [receiving protocol](glyphonics-receiving.html) remain unchanged.
+Version 0.3 proposes the 56th symbol. [Version 0.1](glyphonics.html), [Companion (0.2)](glyphonics-v0.2.html), their drawings and the [receiving protocol](glyphonics-receiving.html) remain unchanged. The next additive extension is [Heard (0.4)](glyphonics-v0.4.html).
 
 **Experimental declaration only.** Not connected to FLARE or the verse-lang parser, and not tested against a receiving system.
 {: .warning }
